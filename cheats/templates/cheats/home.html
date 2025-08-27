@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container my-5">
+
+    <!-- Секція Rust -->
+    <section class="mb-5">
+        <h2 class="text-warning">Чити для Rust</h2>
+        <div class="row">
+            {% for cheat in cheats %}
+                {% if cheat.game == 'rust' %}
+                    <div class="col-md-4 my-3">
+                        <div class="card bg-secondary h-100 text-light">
+                            <div class="card-body">
+                                <h5 class="card-title">{{ cheat.name }}</h5>
+                                <p class="card-text">{{ cheat.description|truncatechars:100 }}</p>
+                                <p class="card-text"><strong>${{ cheat.price }}</strong></p>
+                                <a href="{% url 'cheat_detail' cheat.pk %}" class="btn btn-light">Детальніше</a>
+                            </div>
+                        </div>
+                    </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- Секція CS:GO -->
+    <section>
+        <h2 class="text-success">Чити для CS:GO</h2>
+        <div class="row">
+            {% for cheat in cheats %}
+                {% if cheat.game == 'csgo' %}
+                    <div class="col-md-4 my-3">
+                        <div class="card bg-secondary h-100 text-light">
+                            <div class="card-body">
+                                <h5 class="card-title">{{ cheat.name }}</h5>
+                                <p class="card-text">{{ cheat.description|truncatechars:100 }}</p>
+                                <p class="card-text"><strong>${{ cheat.price }}</strong></p>
+                                <a href="{% url 'cheat_detail' cheat.pk %}" class="btn btn-light">Детальніше</a>
+                            </div>
+                        </div>
+                    </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+    </section>
+
+</div>
+{% endblock %}

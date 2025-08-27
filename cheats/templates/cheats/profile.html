@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-5">
+    <div class="card bg-secondary text-light shadow-lg">
+        <div class="card-body">
+            <h2 class="card-title mb-4">Профіль користувача</h2>
+
+            <p><strong>Ім’я користувача:</strong> {{ user.username }}</p>
+            <p><strong>Email:</strong> {{ user.email }}</p>
+            <p><strong>Дата приєднання:</strong> {{ user.date_joined|date:"d.m.Y H:i" }}</p>
+
+            <a href="{% url 'logout' %}" class="btn btn-danger mt-3">Вийти</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

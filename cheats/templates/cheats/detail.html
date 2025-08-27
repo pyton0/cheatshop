@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-5">
+    <div class="card bg-secondary text-light shadow-lg">
+        <div class="card-body">
+            <h1 class="card-title">{{ cheat.name }}</h1>
+            <h5 class="card-subtitle mb-3 text-muted">
+                Гра: <span class="badge bg-info">{{ cheat.get_game_display }}</span>
+            </h5>
+
+            <p class="card-text">{{ cheat.description }}</p>
+            <div class="my-4">
+                <h4>Ціна: <strong>${{ cheat.price }}</strong></h4>
+            </div>
+
+            <a href="{% url 'create_orders' cheat.pk %}" class="btn btn-success btn-lg">
+                Купити
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-5 text-center">
+    <h2>Оплата чита: {{ cheat.name }}</h2>
+    <p>Ціна: <strong>${{ cheat.price }}</strong></p>
+
+    <div class="card bg-secondary text-light p-4 mt-4">
+        <p class="mb-3">Переведіть суму на картку:</p>
+
+        <!-- Номер картки: чорний фон, білий текст -->
+        <div class="bg-dark text-white fw-bold p-3 rounded mb-3" style="font-size: 2rem; letter-spacing: 3px;">
+            <span id="cardNumber">4441 1144 4754 6217</span>
+        </div>
+
+        <button class="btn btn-outline-light btn-lg mt-2" onclick="copyCardNumber()">Скопіювати номер картки</button>
+    </div>
+
+    <p class="mt-4 text-warning">
+        Після оплати надішліть підтвердження адміністратору.
+    </p>
+</div>
+
+<script>
+function copyCardNumber() {
+    var cardNumber = document.getElementById("cardNumber").innerText;
+    navigator.clipboard.writeText(cardNumber);
+    alert("Номер картки скопійовано!");
+}
+</script>
+{% endblock %}
